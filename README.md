@@ -1,5 +1,7 @@
 # Meridian Network
 
+<img src="docs/assets/meridian-readme-hero.svg" alt="Meridian Network OCI observability dashboard preview" width="100%">
+
 <img src="docs/assets/meridian-architecture.png" alt="Meridian Network architecture in OCI London" width="100%">
 
 [Editable draw.io diagram](docs/assets/meridian-architecture.drawio)
