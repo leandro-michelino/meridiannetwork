@@ -102,7 +102,7 @@ def test_connectivity_service_uses_oci_network_path_analyzer():
         settings=Settings(
             enable_live_oci=True,
             tenancy_ocid="tenancy-1",
-            active_regions=["eu-frankfurt-1"],
+            active_regions=["uk-london-1"],
             compartment_ids=["compartment-1"],
         ),
         client_factory=factory,
@@ -131,7 +131,7 @@ def test_connectivity_service_reports_blocked_path_findings():
         settings=Settings(
             enable_live_oci=True,
             tenancy_ocid="tenancy-1",
-            active_regions=["eu-frankfurt-1"],
+            active_regions=["uk-london-1"],
             compartment_ids=["compartment-1"],
         ),
         client_factory=FakeFactory(reachable=False),
@@ -159,7 +159,7 @@ def test_connectivity_service_returns_actionable_failure_for_oci_errors():
         settings=Settings(
             enable_live_oci=True,
             tenancy_ocid="tenancy-1",
-            active_regions=["eu-frankfurt-1"],
+            active_regions=["uk-london-1"],
             compartment_ids=["compartment-1"],
         ),
         client_factory=FakeFactory(fail=True),

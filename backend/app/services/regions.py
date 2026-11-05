@@ -19,7 +19,7 @@ OCI_REGIONS: tuple[tuple[str, str], ...] = (
     # Europe
     ("eu-frankfurt-1", "Europe"),
     ("eu-amsterdam-1", "Europe"),
-    ("eu-london-1", "Europe"),
+    ("uk-london-1", "Europe"),
     ("eu-paris-1", "Europe"),
     ("eu-marseille-1", "Europe"),
     ("eu-milan-1", "Europe"),

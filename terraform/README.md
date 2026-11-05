@@ -2,6 +2,11 @@
 
 This directory creates the initial OCI infrastructure for Meridian.
 
+Current target: `uk-london-1`, existing `Africa_Team/Leandro.Michelino` compartment
+(OCID ending `36vorq`). Put full identifiers in the ignored `terraform.tfvars`.
+The example uses placeholders. Replace the documentation admin CIDR before apply
+and restore existing state if this workload has already been provisioned.
+
 ## Resources
 
 - VCN.

@@ -1,12 +1,17 @@
 # Project Status
 
-Date: 2026-05-25
+Date: 2026-11-05
 
 ## Current Stage
 
-Meridian is operational as a self-hosted OCI Network Monitor with Terraform provisioning, Ansible VM configuration,
+Meridian implements a self-hosted OCI Network Monitor with Terraform provisioning, Ansible VM configuration,
 a FastAPI backend, a buildable dashboard artifact, async regional collection, topology, route analysis, security posture,
 exact-resource connectivity checks, cost-gated traffic telemetry, deployment version metadata, and browser E2E coverage.
+
+The current target is London (`uk-london-1`), existing compartment
+`Africa_Team/Leandro.Michelino` (`...36vorq`). A live plan succeeded with 7 additions,
+0 changes and 0 deletions. This review did not apply or deploy the infrastructure.
+See [project review](docs/project-review.md) for limitations and prerequisites.
 
 ## Implemented
 
@@ -35,7 +40,7 @@ exact-resource connectivity checks, cost-gated traffic telemetry, deployment ver
 - Persistent on-disk snapshot cache that survives restarts.
 - Per-region collection status: `collecting`, `ready`, `ready_with_warnings`, `no_resources`, and `failed`.
 - OCI client factory abstraction.
-- 45 backend tests covering routers, services, exports, security actions, and inventory behavior.
+- Backend tests covering routers, services, exports, security actions, and inventory behavior.
 
 ### Dashboard
 
@@ -55,7 +60,7 @@ exact-resource connectivity checks, cost-gated traffic telemetry, deployment ver
 - Region selector and compartment filter.
 - OCI preflight access validation in the topbar.
 - Demo fallback data when `MERIDIAN_ENABLE_LIVE_OCI=false` or when `/demodata` is used intentionally.
-- 5 dashboard browser E2E tests.
+- 8 dashboard browser E2E tests.
 
 ## Validation Baseline
 

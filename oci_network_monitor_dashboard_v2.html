@@ -1721,7 +1721,7 @@ tr:last-child td { border-bottom: 0; }
     </div>
     <div class="topbar-actions">
       <div class="region-strip" id="regionStrip">
-        <div class="pill home"><span class="home-dot"></span><span id="homeRegionName">eu-frankfurt-1</span><span>home</span></div>
+        <div class="pill home"><span class="home-dot"></span><span id="homeRegionName">uk-london-1</span><span>home</span></div>
         <button class="button" id="regionMenuBtn" type="button" aria-controls="regionMenu" aria-expanded="false">Regions</button>
         <div class="region-menu" id="regionMenu">
           <div class="region-menu-title" id="regionMenuTitle">Subscribed regions</div>
@@ -2165,7 +2165,7 @@ const DEMO_DATA = {
     message: 'IAM Domain user integration is disabled. Security actions require a manually entered user.',
   },
   activeRegions: [
-    { id: 'eu-frankfurt-1', geo: 'Europe', is_home_region: true, is_active: true },
+    { id: 'uk-london-1', geo: 'Europe', is_home_region: true, is_active: true },
     { id: 'eu-amsterdam-1', geo: 'Europe', is_home_region: false, is_active: true },
   ],
   compartments: [
@@ -2173,23 +2173,23 @@ const DEMO_DATA = {
     { id: 'dr', name: 'Disaster Recovery', description: 'Standby network compartment', lifecycle_state: 'ACTIVE' },
   ],
   vcns: [
-    { id: 'vcn-prod-fra', name: 'vcn-prod-fra', region: 'eu-frankfurt-1', compartment_id: 'prod', cidr_blocks: ['10.0.0.0/16'], dns_label: 'prod', lifecycle_state: 'AVAILABLE' },
+    { id: 'vcn-prod-lhr', name: 'vcn-prod-lhr', region: 'uk-london-1', compartment_id: 'prod', cidr_blocks: ['10.0.0.0/16'], dns_label: 'prod', lifecycle_state: 'AVAILABLE' },
     { id: 'vcn-dr-ams', name: 'vcn-dr-ams', region: 'eu-amsterdam-1', compartment_id: 'dr', cidr_blocks: ['10.20.0.0/16'], dns_label: 'dr', lifecycle_state: 'AVAILABLE' },
   ],
   subnets: [
-    { id: 'subnet-web', name: 'web-public', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', cidr_block: '10.0.10.0/24', dns_label: 'web', availability_domain: null, prohibit_public_ip_on_vnic: false, route_table_id: 'rt-public', security_list_ids: ['sl-public'], lifecycle_state: 'AVAILABLE' },
-    { id: 'subnet-app', name: 'app-private', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', cidr_block: '10.0.20.0/24', dns_label: 'app', availability_domain: null, prohibit_public_ip_on_vnic: true, route_table_id: 'rt-private', security_list_ids: ['sl-admin-risk'], lifecycle_state: 'AVAILABLE' },
+    { id: 'subnet-web', name: 'web-public', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', cidr_block: '10.0.10.0/24', dns_label: 'web', availability_domain: null, prohibit_public_ip_on_vnic: false, route_table_id: 'rt-public', security_list_ids: ['sl-public'], lifecycle_state: 'AVAILABLE' },
+    { id: 'subnet-app', name: 'app-private', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', cidr_block: '10.0.20.0/24', dns_label: 'app', availability_domain: null, prohibit_public_ip_on_vnic: true, route_table_id: 'rt-private', security_list_ids: ['sl-admin-risk'], lifecycle_state: 'AVAILABLE' },
     { id: 'subnet-dr', name: 'dr-private', region: 'eu-amsterdam-1', compartment_id: 'dr', vcn_id: 'vcn-dr-ams', cidr_block: '10.20.10.0/24', dns_label: 'drapp', availability_domain: null, prohibit_public_ip_on_vnic: true, route_table_id: null, security_list_ids: [], lifecycle_state: 'AVAILABLE' },
   ],
   gateways: [
-    { id: 'igw-01', name: 'prod-internet-gateway', gateway_type: 'internet_gateway', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', is_enabled: true },
-    { id: 'nat-01', name: 'prod-nat-gateway', gateway_type: 'nat_gateway', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', is_enabled: true },
-    { id: 'sgw-01', name: 'prod-service-gateway', gateway_type: 'service_gateway', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', is_enabled: true },
-    { id: 'drg-01', name: 'core-drg', gateway_type: 'dynamic_routing_gateway', region: 'eu-frankfurt-1', compartment_id: 'prod', lifecycle_state: 'AVAILABLE' },
+    { id: 'igw-01', name: 'prod-internet-gateway', gateway_type: 'internet_gateway', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', is_enabled: true },
+    { id: 'nat-01', name: 'prod-nat-gateway', gateway_type: 'nat_gateway', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', is_enabled: true },
+    { id: 'sgw-01', name: 'prod-service-gateway', gateway_type: 'service_gateway', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', is_enabled: true },
+    { id: 'drg-01', name: 'core-drg', gateway_type: 'dynamic_routing_gateway', region: 'uk-london-1', compartment_id: 'prod', lifecycle_state: 'AVAILABLE' },
   ],
   routeTables: [
-    { id: 'rt-public', name: 'public-route-table', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', route_rules: [{ destination: '0.0.0.0/0', destination_type: 'CIDR_BLOCK', network_entity_id: 'igw-01' }] },
-    { id: 'rt-private', name: 'private-route-table', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', route_rules: [{ destination: '0.0.0.0/0', destination_type: 'CIDR_BLOCK', network_entity_id: 'nat-01' }] },
+    { id: 'rt-public', name: 'public-route-table', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', route_rules: [{ destination: '0.0.0.0/0', destination_type: 'CIDR_BLOCK', network_entity_id: 'igw-01' }] },
+    { id: 'rt-private', name: 'private-route-table', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', route_rules: [{ destination: '0.0.0.0/0', destination_type: 'CIDR_BLOCK', network_entity_id: 'nat-01' }] },
   ],
   routeIssues: {
     status: 'medium',
@@ -2199,16 +2199,16 @@ const DEMO_DATA = {
     medium_issues: 1,
     low_issues: 0,
     issues: [
-      { severity: 'medium', issue_type: 'public_default_route', route_table_id: 'rt-public', route_table_name: 'public-route-table', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', destination: '0.0.0.0/0', destination_type: 'CIDR_BLOCK', network_entity_id: 'igw-01', description: 'Route table sends default traffic to an Internet Gateway.', recommendation: 'Confirm this route table is only associated with public subnets.' }
+      { severity: 'medium', issue_type: 'public_default_route', route_table_id: 'rt-public', route_table_name: 'public-route-table', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', destination: '0.0.0.0/0', destination_type: 'CIDR_BLOCK', network_entity_id: 'igw-01', description: 'Route table sends default traffic to an Internet Gateway.', recommendation: 'Confirm this route table is only associated with public subnets.' }
     ]
   },
   securityLists: [
-    { id: 'sl-public', name: 'public-security-list', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 443, max_port: 443 }], egress_rules: [{ protocol: 'all', destination: '0.0.0.0/0' }] },
-    { id: 'sl-admin-risk', name: 'admin-risk-review', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 22, max_port: 22 }], egress_rules: [] },
+    { id: 'sl-public', name: 'public-security-list', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 443, max_port: 443 }], egress_rules: [{ protocol: 'all', destination: '0.0.0.0/0' }] },
+    { id: 'sl-admin-risk', name: 'admin-risk-review', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 22, max_port: 22 }], egress_rules: [] },
   ],
   networkSecurityGroups: [
-    { id: 'nsg-web', name: 'web-tier-nsg', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 443, max_port: 443 }], egress_rules: [{ protocol: 'all', destination: '0.0.0.0/0' }] },
-    { id: 'nsg-admin-risk', name: 'admin-risk-nsg', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 3389, max_port: 3389 }], egress_rules: [] },
+    { id: 'nsg-web', name: 'web-tier-nsg', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 443, max_port: 443 }], egress_rules: [{ protocol: 'all', destination: '0.0.0.0/0' }] },
+    { id: 'nsg-admin-risk', name: 'admin-risk-nsg', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', lifecycle_state: 'AVAILABLE', ingress_rules: [{ protocol: '6', source: '0.0.0.0/0', min_port: 3389, max_port: 3389 }], egress_rules: [] },
   ],
   securityPosture: {
     status: 'high',
@@ -2223,12 +2223,12 @@ const DEMO_DATA = {
     medium_findings: 0,
     low_findings: 4,
     findings: [
-      { severity: 'low', risk_score: 3, rule_type: 'public_web_ingress', resource_id: 'sl-public', resource_name: 'public-security-list', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', description: 'Ingress exposes web listener ports from 0.0.0.0/0: HTTPS (443).', recommendation: 'Confirm public web listeners are intended and protected by TLS and application controls.' },
-      { severity: 'low', risk_score: 3, rule_type: 'broad_public_egress', resource_id: 'sl-public', resource_name: 'public-security-list', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', description: 'Egress allows all protocols to 0.0.0.0/0.', recommendation: 'Confirm unrestricted outbound access is required or scope egress to approved destinations.' },
-      { severity: 'high', risk_score: 25, rule_type: 'public_ssh', resource_id: 'sl-admin-risk', resource_name: 'admin-risk-review', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', description: 'Ingress allows SSH from 0.0.0.0/0.', recommendation: 'Restrict SSH to a VPN, Bastion, or administrator source CIDR.' },
-      { severity: 'low', risk_score: 3, rule_type: 'nsg_public_web_ingress', resource_id: 'nsg-web', resource_name: 'web-tier-nsg', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', description: 'Ingress exposes web listener ports from 0.0.0.0/0: HTTPS (443).', recommendation: 'Confirm public web listeners are intended and protected by TLS and application controls.' },
-      { severity: 'low', risk_score: 3, rule_type: 'nsg_broad_public_egress', resource_id: 'nsg-web', resource_name: 'web-tier-nsg', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', description: 'Egress allows all protocols to 0.0.0.0/0.', recommendation: 'Confirm unrestricted outbound access is required or scope egress to approved destinations.' },
-      { severity: 'high', risk_score: 25, rule_type: 'nsg_public_rdp', resource_id: 'nsg-admin-risk', resource_name: 'admin-risk-nsg', region: 'eu-frankfurt-1', compartment_id: 'prod', vcn_id: 'vcn-prod-fra', description: 'Ingress allows RDP from 0.0.0.0/0.', recommendation: 'Restrict RDP to a VPN, Bastion, or administrator source CIDR.' }
+      { severity: 'low', risk_score: 3, rule_type: 'public_web_ingress', resource_id: 'sl-public', resource_name: 'public-security-list', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', description: 'Ingress exposes web listener ports from 0.0.0.0/0: HTTPS (443).', recommendation: 'Confirm public web listeners are intended and protected by TLS and application controls.' },
+      { severity: 'low', risk_score: 3, rule_type: 'broad_public_egress', resource_id: 'sl-public', resource_name: 'public-security-list', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', description: 'Egress allows all protocols to 0.0.0.0/0.', recommendation: 'Confirm unrestricted outbound access is required or scope egress to approved destinations.' },
+      { severity: 'high', risk_score: 25, rule_type: 'public_ssh', resource_id: 'sl-admin-risk', resource_name: 'admin-risk-review', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', description: 'Ingress allows SSH from 0.0.0.0/0.', recommendation: 'Restrict SSH to a VPN, Bastion, or administrator source CIDR.' },
+      { severity: 'low', risk_score: 3, rule_type: 'nsg_public_web_ingress', resource_id: 'nsg-web', resource_name: 'web-tier-nsg', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', description: 'Ingress exposes web listener ports from 0.0.0.0/0: HTTPS (443).', recommendation: 'Confirm public web listeners are intended and protected by TLS and application controls.' },
+      { severity: 'low', risk_score: 3, rule_type: 'nsg_broad_public_egress', resource_id: 'nsg-web', resource_name: 'web-tier-nsg', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', description: 'Egress allows all protocols to 0.0.0.0/0.', recommendation: 'Confirm unrestricted outbound access is required or scope egress to approved destinations.' },
+      { severity: 'high', risk_score: 25, rule_type: 'nsg_public_rdp', resource_id: 'nsg-admin-risk', resource_name: 'admin-risk-nsg', region: 'uk-london-1', compartment_id: 'prod', vcn_id: 'vcn-prod-lhr', description: 'Ingress allows RDP from 0.0.0.0/0.', recommendation: 'Restrict RDP to a VPN, Bastion, or administrator source CIDR.' }
     ]
   },
   trafficTelemetryStatus: {
@@ -2253,7 +2253,7 @@ const DEMO_DATA = {
     message: 'OCI Network Path Analyzer found a blocked path between the selected demo endpoints.',
     findings: [
       'forward: Ingress security rules on app-private do not allow TCP 1521 from 10.0.20.21.',
-      'forward: Route table for dr-private has no route back to vcn-prod-fra.',
+      'forward: Route table for dr-private has no route back to vcn-prod-lhr.',
     ],
     next_actions: [
       'Review source egress and destination ingress rules for TCP 1521.',
@@ -2270,13 +2270,13 @@ const DEMO_DATA = {
     total_flows: 2,
     time_window_minutes: 60,
     endpoints: [
-      { ip_address: '10.0.10.14', name: 'web-01', instance_name: 'web-01', subnet_id: 'subnet-web', vcn_id: 'vcn-prod-fra', region: 'eu-frankfurt-1', compartment_id: 'prod' },
-      { ip_address: '10.0.20.21', name: 'app-01', instance_name: 'app-01', subnet_id: 'subnet-app', vcn_id: 'vcn-prod-fra', region: 'eu-frankfurt-1', compartment_id: 'prod' },
+      { ip_address: '10.0.10.14', name: 'web-01', instance_name: 'web-01', subnet_id: 'subnet-web', vcn_id: 'vcn-prod-lhr', region: 'uk-london-1', compartment_id: 'prod' },
+      { ip_address: '10.0.20.21', name: 'app-01', instance_name: 'app-01', subnet_id: 'subnet-app', vcn_id: 'vcn-prod-lhr', region: 'uk-london-1', compartment_id: 'prod' },
       { ip_address: '10.20.10.18', name: 'dr-app-01', instance_name: 'dr-app-01', subnet_id: 'subnet-dr', vcn_id: 'vcn-dr-ams', region: 'eu-amsterdam-1', compartment_id: 'dr' },
     ],
     flows: [
-      { time_start: new Date(Date.now() - 11 * 60 * 1000).toISOString(), source_ip: '10.0.10.14', destination_ip: '10.0.20.21', destination_port: 443, protocol: '6', action: 'ACCEPT', packets: 18, bytes: 13244, region: 'eu-frankfurt-1', compartment_id: 'prod', source: { ip_address: '10.0.10.14', name: 'web-01', subnet_id: 'subnet-web' }, destination: { ip_address: '10.0.20.21', name: 'app-01', subnet_id: 'subnet-app' } },
-      { time_start: new Date(Date.now() - 29 * 60 * 1000).toISOString(), source_ip: '10.0.20.21', destination_ip: '10.20.10.18', destination_port: 1521, protocol: '6', action: 'REJECT', packets: 3, bytes: 180, region: 'eu-frankfurt-1', compartment_id: 'prod', source: { ip_address: '10.0.20.21', name: 'app-01', subnet_id: 'subnet-app' }, destination: { ip_address: '10.20.10.18', name: 'dr-app-01', subnet_id: 'subnet-dr' } },
+      { time_start: new Date(Date.now() - 11 * 60 * 1000).toISOString(), source_ip: '10.0.10.14', destination_ip: '10.0.20.21', destination_port: 443, protocol: '6', action: 'ACCEPT', packets: 18, bytes: 13244, region: 'uk-london-1', compartment_id: 'prod', source: { ip_address: '10.0.10.14', name: 'web-01', subnet_id: 'subnet-web' }, destination: { ip_address: '10.0.20.21', name: 'app-01', subnet_id: 'subnet-app' } },
+      { time_start: new Date(Date.now() - 29 * 60 * 1000).toISOString(), source_ip: '10.0.20.21', destination_ip: '10.20.10.18', destination_port: 1521, protocol: '6', action: 'REJECT', packets: 3, bytes: 180, region: 'uk-london-1', compartment_id: 'prod', source: { ip_address: '10.0.20.21', name: 'app-01', subnet_id: 'subnet-app' }, destination: { ip_address: '10.20.10.18', name: 'dr-app-01', subnet_id: 'subnet-dr' } },
     ],
   },
   collection: { requested_regions: [], issues: [] },
@@ -3569,7 +3569,7 @@ function shortGatewayType(type) {
 }
 
 function homeRegionId(activeRegions, regions) {
-  return activeRegions.find((region) => region.is_home_region)?.id || [...regions][0] || 'eu-frankfurt-1';
+  return activeRegions.find((region) => region.is_home_region)?.id || [...regions][0] || 'uk-london-1';
 }
 
 function renderRegionStrip(homeRegion, regions, activeRegions) {

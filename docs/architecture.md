@@ -206,6 +206,5 @@ Exports and coverage panels use the selected region scope by default
 ## Planned Extensions
 
 - IAM domain user authentication.
-- OCI Object Storage archival for security action audit history.
 - Scheduled background refresh for tenant-wide cache pre-warming.
 - Compartment tag based scope filtering for large tenancies.

@@ -335,7 +335,7 @@ class ResourceSearchClientFactory(TrackingClientFactory):
 
 
 def test_split_csv_trims_and_drops_empty_values():
-    assert split_csv("eu-frankfurt-1, eu-madrid-1,,") == ["eu-frankfurt-1", "eu-madrid-1"]
+    assert split_csv("uk-london-1, eu-madrid-1,,") == ["uk-london-1", "eu-madrid-1"]
 
 
 def test_vcns_returns_empty_without_live_oci():
@@ -387,13 +387,13 @@ def test_inventory_expands_default_scope_to_accessible_compartments():
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="tenancy-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     factory = TrackingClientFactory()
     service = NetworkInventoryService(settings=settings, client_factory=factory)
 
-    vcns = service.list_vcns(regions=["eu-frankfurt-1"])
-    service.list_subnets(regions=["eu-frankfurt-1"])
+    vcns = service.list_vcns(regions=["uk-london-1"])
+    service.list_subnets(regions=["uk-london-1"])
 
     assert [vcn.compartment_id for vcn in vcns] == ["tenancy-1", "app-compartment"]
     assert factory.vcn_compartment_ids == ["tenancy-1", "app-compartment"]
@@ -404,12 +404,12 @@ def test_inventory_uses_resource_search_scope_for_default_regions_and_compartmen
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="tenancy-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     factory = ResourceSearchClientFactory()
     service = NetworkInventoryService(settings=settings, client_factory=factory)
 
-    assert service.selected_region_ids() == ["eu-frankfurt-1"]
+    assert service.selected_region_ids() == ["uk-london-1"]
 
     service.list_vcns(regions=["af-johannesburg-1", "me-abudhabi-1"])
 
@@ -450,19 +450,19 @@ def test_dashboard_returns_empty_snapshot_without_live_oci():
     assert body["topology"] == {"nodes": [], "edges": []}
     assert body["collection"]["status"] == "ready"
     assert body["completeness"]["total_requested_regions"] == 1
-    row = next(item for item in body["completeness"]["rows"] if item["id"] == "eu-frankfurt-1")
+    row = next(item for item in body["completeness"]["rows"] if item["id"] == "uk-london-1")
     assert row["zero_resources"] is True
 
 
 def test_dashboard_async_starts_collection_without_live_oci():
     client = TestClient(create_app())
 
-    response = client.get("/api/dashboard?regions=eu-frankfurt-1&async_collect=true")
+    response = client.get("/api/dashboard?regions=uk-london-1&async_collect=true")
 
     assert response.status_code == 200
     body = response.json()
     assert body["collection"]["status"] in {"collecting", "ready"}
-    assert body["collection"]["requested_regions"] == ["eu-frankfurt-1"]
+    assert body["collection"]["requested_regions"] == ["uk-london-1"]
     assert body["completeness"]["total_requested_regions"] == 1
 
 
@@ -474,19 +474,19 @@ def test_dashboard_async_defaults_to_active_regions_without_live_oci():
     assert response.status_code == 200
     body = response.json()
     assert body["collection"]["status"] in {"collecting", "ready"}
-    assert body["collection"]["requested_regions"] == ["eu-frankfurt-1"]
+    assert body["collection"]["requested_regions"] == ["uk-london-1"]
 
 
 def test_dashboard_completeness_endpoint_without_live_oci():
     client = TestClient(create_app())
 
-    response = client.get("/api/dashboard/completeness?regions=eu-frankfurt-1")
+    response = client.get("/api/dashboard/completeness?regions=uk-london-1")
 
     assert response.status_code == 200
     body = response.json()
-    assert body["requested_regions"] == ["eu-frankfurt-1"]
+    assert body["requested_regions"] == ["uk-london-1"]
     assert body["total_requested_regions"] == 1
-    assert body["rows"][0]["id"] == "eu-frankfurt-1"
+    assert body["rows"][0]["id"] == "uk-london-1"
 
 
 def test_dashboard_async_refresh_can_clear_cache_without_live_oci():
@@ -494,12 +494,12 @@ def test_dashboard_async_refresh_can_clear_cache_without_live_oci():
     network_router._dashboard_snapshots.clear()
     client = TestClient(create_app())
 
-    response = client.get("/api/dashboard?regions=eu-frankfurt-1&async_collect=true&refresh=true&clear_cache=true")
+    response = client.get("/api/dashboard?regions=uk-london-1&async_collect=true&refresh=true&clear_cache=true")
 
     assert response.status_code == 200
     body = response.json()
     assert body["collection"]["status"] in {"collecting", "ready"}
-    assert body["collection"]["requested_regions"] == ["eu-frankfurt-1"]
+    assert body["collection"]["requested_regions"] == ["uk-london-1"]
 
     for job in list(network_router._dashboard_jobs.values()):
         job.result(timeout=5)
@@ -511,11 +511,11 @@ def test_gateway_service_maps_supported_gateway_types():
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="compartment-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = NetworkInventoryService(settings=settings, client_factory=FakeClientFactory())
 
-    gateways = service.list_gateways(compartment_ids=["compartment-1"], regions=["eu-frankfurt-1"])
+    gateways = service.list_gateways(compartment_ids=["compartment-1"], regions=["uk-london-1"])
 
     assert [gateway.gateway_type for gateway in gateways] == [
         "internet_gateway",
@@ -533,11 +533,11 @@ def test_route_table_service_maps_route_rules():
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="compartment-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = NetworkInventoryService(settings=settings, client_factory=FakeClientFactory())
 
-    route_tables = service.list_route_tables(compartment_ids=["compartment-1"], regions=["eu-frankfurt-1"])
+    route_tables = service.list_route_tables(compartment_ids=["compartment-1"], regions=["uk-london-1"])
 
     assert route_tables[0].id == "rt-1"
     assert route_tables[0].route_rules[0].destination == "0.0.0.0/0"
@@ -548,11 +548,11 @@ def test_security_list_service_maps_security_rules():
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="compartment-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = NetworkInventoryService(settings=settings, client_factory=FakeClientFactory())
 
-    security_lists = service.list_security_lists(compartment_ids=["compartment-1"], regions=["eu-frankfurt-1"])
+    security_lists = service.list_security_lists(compartment_ids=["compartment-1"], regions=["uk-london-1"])
 
     assert security_lists[0].id == "sl-1"
     assert security_lists[0].ingress_rules[0].source == "0.0.0.0/0"
@@ -564,11 +564,11 @@ def test_network_security_group_service_maps_rules():
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="compartment-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = NetworkInventoryService(settings=settings, client_factory=FakeClientFactory())
 
-    nsgs = service.list_network_security_groups(compartment_ids=["compartment-1"], regions=["eu-frankfurt-1"])
+    nsgs = service.list_network_security_groups(compartment_ids=["compartment-1"], regions=["uk-london-1"])
 
     assert nsgs[0].id == "nsg-1"
     assert nsgs[0].ingress_rules[0].source == "0.0.0.0/0"
@@ -580,11 +580,11 @@ def test_topology_service_builds_resource_graph():
     settings = Settings(
         enable_live_oci=True,
         tenancy_ocid="compartment-1",
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = NetworkInventoryService(settings=settings, client_factory=FakeClientFactory())
 
-    topology = service.get_topology(compartment_ids=["compartment-1"], regions=["eu-frankfurt-1"])
+    topology = service.get_topology(compartment_ids=["compartment-1"], regions=["uk-london-1"])
     node_types = {node.id: node.resource_type for node in topology.nodes}
     edge_keys = {(edge.source_id, edge.target_id, edge.relationship) for edge in topology.edges}
 

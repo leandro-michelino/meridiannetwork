@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Align runtime defaults, demo fixtures, deployment examples and documentation with London.
+- Propagate Terraform region, tenancy and workload compartment into generated Ansible inventory.
+- Accept CSV/JSON environment scope lists and protect CSV exports from formula injection.
+- Honor selected VCNs in inventory and completeness exports.
+- Disable Flow Log creation by default, restart the API after environment changes,
+  and validate administrator CIDRs before provisioning.
+- Add editable Oracle-toolkit draw.io architecture and PNG while retaining the README banner.
+
 - Split the frontend build into build-info and HTML artifact helper modules.
 - Add dashboard deployment badge backed by injected frontend metadata and backend version metadata.
 - Scope coverage and exports to the currently selected regions to avoid noisy global views.

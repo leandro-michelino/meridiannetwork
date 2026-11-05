@@ -308,7 +308,7 @@ def test_regions_menu_controls_api_and_demo_scope(page, dashboard_url: str) -> N
     page.locator("#coveragePanel summary").click()
     expect(page.locator('#coveragePanel button[data-coverage-filter="missing_vcns"]')).to_be_visible()
     expect(page.locator("#coveragePanel .coverage-row")).to_have_count(1)
-    expect(page.locator("#coveragePanel .coverage-row").first).to_contain_text("eu-frankfurt-1")
+    expect(page.locator("#coveragePanel .coverage-row").first).to_contain_text("uk-london-1")
     expect(page.locator('#collectionStatusPanel button[data-refresh-selected]')).to_be_enabled(timeout=10_000)
 
     page.click('#collectionStatusPanel button[data-refresh-selected]')
@@ -316,7 +316,7 @@ def test_regions_menu_controls_api_and_demo_scope(page, dashboard_url: str) -> N
 
     page.click("#regionMenuBtn")
     expect(page.locator("#regionMenuBtn")).to_contain_text("Regions 1/38")
-    assert selected_regions(page) == ["eu-frankfurt-1"]
+    assert selected_regions(page) == ["uk-london-1"]
     assert page.locator("#kpiVcnSub").inner_text() == "1/38 selected regions"
 
     page.fill("#regionSearch", "madrid")
@@ -344,15 +344,15 @@ def test_regions_menu_controls_api_and_demo_scope(page, dashboard_url: str) -> N
     page.click("#regionMenuBtn")
     page.click("#regionSelectAll")
     expect(page.locator("#regionMenuBtn")).to_contain_text("Regions 2/2")
-    assert set(selected_regions(page)) == {"eu-frankfurt-1", "eu-amsterdam-1"}
+    assert set(selected_regions(page)) == {"uk-london-1", "eu-amsterdam-1"}
     assert page.locator("#kpiVcns").inner_text() == "2"
-    expect(page.locator("#networkRegionFilter")).to_contain_text("eu-frankfurt-1")
+    expect(page.locator("#networkRegionFilter")).to_contain_text("uk-london-1")
     expect(page.locator("#networkRegionFilter")).to_contain_text("eu-amsterdam-1")
     page.locator("#networkRegionFilter").select_option("eu-amsterdam-1")
     expect(page.locator("#networkTable tr")).to_have_count(2)
     expect(page.locator("#networkTable")).to_contain_text("vcn-dr-ams")
     expect(page.locator("#networkTable")).not_to_contain_text("web-public")
-    page.locator("#networkRegionFilter").select_option("eu-frankfurt-1")
+    page.locator("#networkRegionFilter").select_option("uk-london-1")
     expect(page.locator("#networkTable tr")).to_have_count(3)
     expect(page.locator("#networkTable")).to_contain_text("web-public")
     page.locator('details:has(#gatewayList) summary').click()
@@ -420,8 +420,8 @@ def test_traffic_telemetry_controls_are_scoped_and_cost_gated(page, dashboard_ur
     expect(page.locator("#connectivityFindings")).to_contain_text("Ingress security rules")
     expect(page.locator("#connectivityFindings")).to_contain_text("Flow Logs only")
     expect(page.locator("#connectivityHopTable")).to_contain_text("DENY")
-    expect(page.locator("#trafficVcnScope")).to_contain_text("vcn-prod-fra")
-    page.locator("#trafficVcnScope").select_option("vcn-prod-fra")
+    expect(page.locator("#trafficVcnScope")).to_contain_text("vcn-prod-lhr")
+    page.locator("#trafficVcnScope").select_option("vcn-prod-lhr")
     expect(page.locator("#trafficTelemetrySummary")).to_contain_text("Selected VCNs")
     expect(page.locator("#trafficTelemetrySummary")).to_contain_text("1")
     expect(page.locator("#enableTrafficTelemetryBtn")).to_be_disabled()
@@ -504,7 +504,7 @@ def test_connectivity_endpoint_picker_filters_by_type(page, dashboard_url: str) 
     assert "10.0.20.21" not in source_values()
 
     page.locator("#connectivitySourceType").select_option("ip_address")
-    page.locator("#connectivitySource").fill("ocid1.subnet.oc1.eu-frankfurt-1.example")
+    page.locator("#connectivitySource").fill("ocid1.subnet.oc1.uk-london-1.example")
     page.locator("#connectivityDestinationType").select_option("ip_address")
     page.locator("#connectivityDestination").fill("10.20.10.18")
     page.locator("#connectivityPort").fill("1521")
@@ -526,8 +526,8 @@ def test_topology_layout_modes_do_not_clip_horizontally(page, dashboard_url: str
     expect(page.locator(".topology-legend")).to_contain_text("Route table")
     expect(page.locator(".topology-legend")).to_contain_text("Security / rejected")
     assert horizontally_clipped_topology_nodes(page) == []
-    start_left = page.locator('[data-node-id="vcn-prod-fra"]').evaluate("node => parseFloat(node.style.left)")
-    node_box = page.locator('[data-node-id="vcn-prod-fra"]').bounding_box()
+    start_left = page.locator('[data-node-id="vcn-prod-lhr"]').evaluate("node => parseFloat(node.style.left)")
+    node_box = page.locator('[data-node-id="vcn-prod-lhr"]').bounding_box()
     assert node_box is not None
     page.mouse.move(node_box["x"] + node_box["width"] / 2, node_box["y"] + node_box["height"] / 2)
     page.mouse.down()
@@ -535,7 +535,7 @@ def test_topology_layout_modes_do_not_clip_horizontally(page, dashboard_url: str
     page.mouse.up()
     expect(page.locator("#topologyBadge")).to_contain_text("overview / 8 nodes / 6 links")
     assert page.locator("#topologyVcnScope").input_value() == ""
-    end_left = page.locator('[data-node-id="vcn-prod-fra"]').evaluate("node => parseFloat(node.style.left)")
+    end_left = page.locator('[data-node-id="vcn-prod-lhr"]').evaluate("node => parseFloat(node.style.left)")
     assert end_left > start_left
     assert page.evaluate(
         """() => [...document.querySelectorAll('#topologyLines line')]
@@ -546,7 +546,7 @@ def test_topology_layout_modes_do_not_clip_horizontally(page, dashboard_url: str
     expect(page.locator("#topologyBadge")).to_contain_text("layers (gateways, routes) / 2 nodes / 0 links")
     assert horizontally_clipped_topology_nodes(page) == []
 
-    page.locator("#topologyVcnScope").select_option("vcn-prod-fra")
+    page.locator("#topologyVcnScope").select_option("vcn-prod-lhr")
     expect(page.locator("#topologyBadge")).to_contain_text("layers (gateways, routes) / 7 nodes / 7 links")
     assert horizontally_clipped_topology_nodes(page) == []
 
@@ -560,14 +560,14 @@ def test_topology_layout_modes_do_not_clip_horizontally(page, dashboard_url: str
 
     page.click('[data-topology-mode="vcn"]')
     expect(page.locator("#topologyBadge")).to_contain_text("vcn focus / 7 nodes / 8 links")
-    assert page.locator("#topologyVcnScope").input_value() == "vcn-prod-fra"
+    assert page.locator("#topologyVcnScope").input_value() == "vcn-prod-lhr"
     assert horizontally_clipped_topology_nodes(page) == []
 
     page.locator("#topologyVcnScope").select_option("vcn-dr-ams")
     expect(page.locator("#topologyBadge")).to_contain_text("vcn focus / 1 nodes / 0 links")
-    page.locator("#topologyVcnScope").select_option("vcn-prod-fra")
+    page.locator("#topologyVcnScope").select_option("vcn-prod-lhr")
     expect(page.locator("#topologyBadge")).to_contain_text("vcn focus / 7 nodes / 8 links")
-    assert page.locator("#topologyVcnScope").input_value() == "vcn-prod-fra"
+    assert page.locator("#topologyVcnScope").input_value() == "vcn-prod-lhr"
     assert horizontally_clipped_topology_nodes(page) == []
 
     page.set_viewport_size({"width": 390, "height": 844})

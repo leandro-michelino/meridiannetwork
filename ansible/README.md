@@ -31,6 +31,10 @@ ansible/inventory/oci.ini
 
 It is ignored by Git because it contains environment-specific IP addresses.
 
+The inventory also carries the Terraform region, tenancy and workload compartment
+to the runtime. London (`uk-london-1`) is the default; the current deployment uses
+`Africa_Team/Leandro.Michelino` (`...36vorq`). Full identifiers stay in ignored files.
+
 ## Usage
 
 ```bash
@@ -77,10 +81,11 @@ Nginx proxies these backend paths to the service:
 Main variables are in:
 
 ```text
-ansible/group_vars/oci.yml
+ansible/playbooks/group_vars/meridian.yml
 ```
 
-The playbook also loads this file explicitly through `vars_files`.
+Ansible loads these defaults for the `meridian` inventory group. Generated inventory
+host variables take precedence, so Terraform scope is retained during deployment.
 
 Set `meridian_compartment_ids` to a comma-separated list of monitored compartment OCIDs when the customer wants the
 runtime API and preflight to validate specific compartments instead of defaulting to the tenancy root.

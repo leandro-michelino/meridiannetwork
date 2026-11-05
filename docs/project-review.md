@@ -21,7 +21,8 @@
 
 ## Validation
 
-- Backend regression suite: 72 passed, including configuration parsing and CSV security/scope checks.
+- Backend regression suite: 73 passed, including configuration parsing, Terraform-to-Ansible
+  scope propagation and CSV security/scope checks.
 - Browser E2E suite: 8 passed, including desktop/mobile topology, scope selection,
   telemetry controls, connectivity errors, and frontend build metadata.
 - Terraform init and validate succeeded with the pinned OCI provider 8.15.0.
@@ -29,6 +30,18 @@
 - Python core lint (`ruff --isolated --select E4,E7,E9,F`) passes.
 - Ansible bootstrap syntax check passes.
 - Diagram layout checker passes; PNG was exported with draw.io and visually inspected.
+
+## Configuration Synchronization
+
+Backend defaults, frontend fallback and demo home region now use `uk-london-1`.
+The region catalog corrects the invalid `eu-london-1` entry. Other region entries
+and deliberate multi-region test scenarios remain available.
+
+The inventory renderer passes Terraform region, tenancy and workload compartment
+as host variables. Ansible defaults now live in `ansible/playbooks/group_vars/meridian.yml`,
+which loads automatically for the inventory group without overriding host scope.
+The local `.env.example` uses placeholders; credentials, real environment files,
+Terraform input/state and generated inventories remain excluded from Git.
 
 ## Before Deployment
 

@@ -4,6 +4,10 @@ Meridian is currently targeting a small OCI Compute VM. This is the recommended 
 
 ## Selected Path - OCI Compute VM
 
+The current baseline targets London (`uk-london-1`) and the existing
+`Africa_Team/Leandro.Michelino` compartment (`...36vorq`). Terraform creates a public
+subnet and Compute host. IAM, NAT and action-history archive remain opt-in.
+
 Best for:
 
 - First working deployment.

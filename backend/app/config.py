@@ -24,8 +24,8 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = 8080
 
-    home_region: str = "eu-frankfurt-1"
-    active_regions: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["eu-frankfurt-1"])
+    home_region: str = "uk-london-1"
+    active_regions: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["uk-london-1"])
     compartment_ids: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
     tenancy_ocid: str | None = None

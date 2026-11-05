@@ -80,8 +80,9 @@ If you are interested in implementing, adapting, or discussing Meridian for an O
 
 - Remote: `https://github.com/leandro-michelino/meridiannetwork.git`
 - Branch: `main`
-- Initial remote content reviewed: `LICENSE`
-- Local baseline added: Terraform, Ansible, docs, and helper scripts.
+- Deployment target: `uk-london-1`, existing `Africa_Team/Leandro.Michelino` compartment (`...36vorq`).
+- Terraform, Ansible, backend, dashboard, tests, and editable OCI diagram are included.
+- Validation and deployment prerequisites: [project review](docs/project-review.md).
 
 ## What Is Included
 

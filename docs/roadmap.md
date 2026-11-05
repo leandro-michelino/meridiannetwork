@@ -34,7 +34,8 @@ Status: **complete**.
 - Per-region collection status UI panel with backoff polling.
 - Buildable frontend artifact with browser E2E coverage.
 - Saved region views, selected-region coverage, topology quick filters, and security workflow filtering.
-- 45 backend tests and 5 dashboard browser E2E tests.
+- Backend regression coverage and 8 dashboard browser E2E tests; see
+  [project review](project-review.md) for the latest executed validation.
 
 ## Phase 3 - Metrics and Alarms
 

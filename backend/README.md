@@ -51,6 +51,8 @@ Enable live OCI calls with:
 ```bash
 export MERIDIAN_ENABLE_LIVE_OCI=true
 export MERIDIAN_OCI_AUTH=config_file
+export MERIDIAN_HOME_REGION=uk-london-1
+export MERIDIAN_ACTIVE_REGIONS=uk-london-1
 export MERIDIAN_OCI_PROFILE=DEFAULT
 export MERIDIAN_TENANCY_OCID=ocid1.tenancy.oc1..example
 export MERIDIAN_COMPARTMENT_IDS=ocid1.compartment.oc1..example
@@ -61,6 +63,8 @@ For production on an OCI Compute instance, use:
 ```bash
 export MERIDIAN_ENABLE_LIVE_OCI=true
 export MERIDIAN_OCI_AUTH=instance_principal
+export MERIDIAN_HOME_REGION=uk-london-1
+export MERIDIAN_ACTIVE_REGIONS=uk-london-1
 export MERIDIAN_TENANCY_OCID=ocid1.tenancy.oc1..example
 export MERIDIAN_COMPARTMENT_IDS=ocid1.compartment.oc1..example
 ```

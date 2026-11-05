@@ -10,7 +10,7 @@ variable "compartment_ocid" {
 }
 
 variable "region" {
-  description = "OCI region, for example eu-frankfurt-1 or eu-madrid-1."
+  description = "OCI deployment region. The current deployment target is uk-london-1 (UK South, London)."
   type        = string
 }
 

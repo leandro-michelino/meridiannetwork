@@ -6,7 +6,7 @@ Base URL: `http://<host>/`
 ## Conventions
 
 - All endpoints return JSON.
-- Filter parameters accept comma-separated values: `regions=eu-frankfurt-1,me-abudhabi-1`.
+- Filter parameters accept comma-separated values: `regions=eu-frankfurt-1,uk-london-1`.
 - Error responses use a consistent envelope:
 
 ```json
@@ -80,13 +80,13 @@ When `async_collect=true` the response includes a `collection` object:
 {
   "collection": {
     "status": "collecting | ready | ready_with_warnings | failed",
-    "requested_regions": ["me-abudhabi-1"],
+    "requested_regions": ["uk-london-1"],
     "completed_regions": [],
-    "pending_regions": ["me-abudhabi-1"],
+    "pending_regions": ["uk-london-1"],
     "issues": [],
     "regions": [
       {
-        "id": "me-abudhabi-1",
+        "id": "uk-london-1",
         "status": "collecting",
         "resource_counts": {},
         "last_updated": null,
@@ -165,7 +165,7 @@ Example request:
   },
   "protocol": "TCP",
   "destination_port": 443,
-  "region": "me-abudhabi-1",
+  "region": "uk-london-1",
   "compartment_id": "ocid1.compartment.oc1..example",
   "bidirectional": true
 }
@@ -200,7 +200,7 @@ Example enable request:
 
 ```json
 {
-  "regions": ["me-abudhabi-1"],
+  "regions": ["uk-london-1"],
   "compartment_ids": ["ocid1.compartment.oc1..example"],
   "vcn_ids": ["ocid1.vcn.oc1..example", "ocid1.vcn.oc1..example2"],
   "enablement_minutes": 30

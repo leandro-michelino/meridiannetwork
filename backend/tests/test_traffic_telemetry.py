@@ -29,8 +29,8 @@ class OciResponse:
         self.data = data
 
 
-VCN_ID = "ocid1.vcn.oc1.eu-frankfurt-1.testvcn"
-UNKNOWN_VCN_ID = "ocid1.vcn.oc1.eu-frankfurt-1.unknown"
+VCN_ID = "ocid1.vcn.oc1.uk-london-1.testvcn"
+UNKNOWN_VCN_ID = "ocid1.vcn.oc1.uk-london-1.unknown"
 
 
 class FakeNetworkInventory:
@@ -40,13 +40,13 @@ class FakeNetworkInventory:
                 id=VCN_ID,
                 name="app-vcn",
                 cidr_blocks=["10.0.0.0/16"],
-                region="eu-frankfurt-1",
+                region="uk-london-1",
                 compartment_id="compartment-1",
             )
         ]
 
     def selected_region_ids(self):
-        return ["eu-frankfurt-1"]
+        return ["uk-london-1"]
 
     def list_vcns(self, regions=None, compartment_ids=None):
         return self.vcns
@@ -210,7 +210,7 @@ def test_traffic_status_skips_vcn_scan_by_default():
         traffic_flow_logs_enablement_allowed=False,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -231,7 +231,7 @@ def test_traffic_status_can_check_vcn_coverage_when_requested():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     factory = FakeFactory()
     service = TrafficTelemetryService(
@@ -240,7 +240,7 @@ def test_traffic_status_can_check_vcn_coverage_when_requested():
         network_inventory=FakeNetworkInventory(),
     )
 
-    service.enable(request=OciObject(regions=["eu-frankfurt-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
+    service.enable(request=OciObject(regions=["uk-london-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
     result = service.status(check_vcns=True)
 
     assert result.status == "enabled"
@@ -258,7 +258,7 @@ def test_traffic_status_endpoint_rejects_malformed_vcn_filter():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -281,7 +281,7 @@ def test_traffic_disable_is_allowed_when_enablement_gate_is_closed():
         traffic_flow_logs_enablement_allowed=False,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -302,7 +302,7 @@ def test_enablement_creates_log_group_capture_filter_and_flow_log():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     factory = FakeFactory()
     service = TrafficTelemetryService(
@@ -311,7 +311,7 @@ def test_enablement_creates_log_group_capture_filter_and_flow_log():
         network_inventory=FakeNetworkInventory(),
     )
 
-    result = service.enable(request=OciObject(regions=["eu-frankfurt-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
+    result = service.enable(request=OciObject(regions=["uk-london-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
 
     assert result.status == "enabled"
     assert result.enabled == 1
@@ -328,7 +328,7 @@ def test_enablement_rejects_unknown_vcn():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -346,7 +346,7 @@ def test_enablement_requires_explicit_vcn_ids():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -355,7 +355,7 @@ def test_enablement_requires_explicit_vcn_ids():
     )
 
     with pytest.raises(ValueError, match="VCN OCIDs"):
-        service.enable(TrafficEnableRequest(regions=["eu-frankfurt-1"], compartment_ids=[]))
+        service.enable(TrafficEnableRequest(regions=["uk-london-1"], compartment_ids=[]))
 
 
 def test_malformed_vcn_id_is_rejected_before_inventory_scan():
@@ -368,7 +368,7 @@ def test_malformed_vcn_id_is_rejected_before_inventory_scan():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -387,7 +387,7 @@ def test_enablement_duration_is_clamped_to_one_hour():
         traffic_flow_logs_max_enablement_minutes=60,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -411,7 +411,7 @@ def test_expired_enablement_disables_and_deletes_flow_log(monkeypatch, tmp_path)
         traffic_flow_logs_lease_path=str(tmp_path / "leases.json"),
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     factory = FakeFactory()
     service = TrafficTelemetryService(
@@ -436,7 +436,7 @@ def test_flow_query_maps_search_results_to_records():
         enable_live_oci=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     service = TrafficTelemetryService(
         settings=settings,
@@ -459,7 +459,7 @@ def test_disable_turns_existing_flow_log_off():
         traffic_flow_logs_enablement_allowed=True,
         tenancy_ocid="tenancy-1",
         compartment_ids=["compartment-1"],
-        active_regions=["eu-frankfurt-1"],
+        active_regions=["uk-london-1"],
     )
     factory = FakeFactory()
     service = TrafficTelemetryService(
@@ -468,8 +468,8 @@ def test_disable_turns_existing_flow_log_off():
         network_inventory=FakeNetworkInventory(),
     )
 
-    service.enable(request=OciObject(regions=["eu-frankfurt-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
-    result = service.disable(request=OciObject(regions=["eu-frankfurt-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
+    service.enable(request=OciObject(regions=["uk-london-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
+    result = service.disable(request=OciObject(regions=["uk-london-1"], compartment_ids=[], vcn_ids=[VCN_ID]))
 
     assert result.status == "disabled"
     assert result.enabled == 1

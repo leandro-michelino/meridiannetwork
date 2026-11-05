@@ -2,9 +2,6 @@
 - name: Bootstrap Meridian OCI host
   hosts: meridian
   become: true
-  vars_files:
-    - ../group_vars/oci.yml
-
   tasks:
     - name: Install base packages
       ansible.builtin.package:

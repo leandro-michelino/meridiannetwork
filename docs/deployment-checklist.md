@@ -2,6 +2,10 @@
 
 Use this checklist before deploying Meridian into an OCI tenancy.
 
+Current target: London (`uk-london-1`), existing compartment
+`Africa_Team/Leandro.Michelino` (`...36vorq`). Use local ignored configuration for
+full identifiers and credentials. See [project review](project-review.md).
+
 ## Repository
 
 - Confirm the repository has no GitHub Actions or automation workflows.

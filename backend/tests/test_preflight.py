@@ -102,7 +102,7 @@ def test_preflight_passes_with_required_identity_and_network_reads():
         enable_live_oci=True,
         tenancy_ocid="ocid1.tenancy.oc1..test",
         compartment_ids=["ocid1.compartment.oc1..app"],
-        home_region="eu-frankfurt-1",
+        home_region="uk-london-1",
         active_regions=["eu-madrid-1"],
     )
     service = PreflightService(settings=settings, client_factory=FakeClientFactory())
@@ -110,10 +110,10 @@ def test_preflight_passes_with_required_identity_and_network_reads():
     summary = service.summarize()
 
     assert summary.status == "pass"
-    assert summary.active_regions == ["eu-frankfurt-1", "eu-madrid-1"]
+    assert summary.active_regions == ["uk-london-1", "eu-madrid-1"]
     assert summary.compartment_ids == ["ocid1.compartment.oc1..app"]
     assert any(check.name == "Compartment discovery permission" for check in summary.checks)
-    assert any(check.name == "eu-frankfurt-1 / Subnet inventory" for check in summary.checks)
+    assert any(check.name == "uk-london-1 / Subnet inventory" for check in summary.checks)
 
 
 def test_preflight_validates_nsg_rules_when_an_nsg_exists():
@@ -126,7 +126,7 @@ def test_preflight_validates_nsg_rules_when_an_nsg_exists():
 
     summary = service.summarize()
     nsg_rule_check = next(
-        check for check in summary.checks if check.name == "eu-frankfurt-1 / Network Security Group rule inventory"
+        check for check in summary.checks if check.name == "uk-london-1 / Network Security Group rule inventory"
     )
 
     assert summary.status == "pass"
@@ -142,7 +142,7 @@ def test_preflight_fails_when_network_permission_is_missing():
     service = PreflightService(settings=settings, client_factory=FakeClientFactory(denied_method="list_subnets"))
 
     summary = service.summarize()
-    subnet_check = next(check for check in summary.checks if check.name == "eu-frankfurt-1 / Subnet inventory")
+    subnet_check = next(check for check in summary.checks if check.name == "uk-london-1 / Subnet inventory")
 
     assert summary.status == "fail"
     assert subnet_check.status == "fail"

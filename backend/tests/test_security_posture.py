@@ -18,7 +18,7 @@ class RiskyNetworkInventory:
             SecurityListSummary(
                 id="sl-1",
                 name="public-security-list",
-                region="eu-frankfurt-1",
+                region="uk-london-1",
                 compartment_id="compartment-1",
                 vcn_id="vcn-1",
                 lifecycle_state="AVAILABLE",
@@ -45,7 +45,7 @@ class RiskyNetworkInventory:
             NetworkSecurityGroupSummary(
                 id="nsg-1",
                 name="admin-nsg",
-                region="eu-frankfurt-1",
+                region="uk-london-1",
                 compartment_id="compartment-1",
                 vcn_id="vcn-1",
                 lifecycle_state="AVAILABLE",

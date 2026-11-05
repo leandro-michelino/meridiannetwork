@@ -1,5 +1,5 @@
 ---
-# Application layout
+# Defaults for the meridian inventory group.
 meridian_app_name: meridian
 meridian_app_port: 8080
 meridian_api_host: 127.0.0.1

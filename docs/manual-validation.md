@@ -74,7 +74,7 @@ curl -sS -X POST http://<dashboard-host>/api/connectivity/check \
     "protocol": "TCP",
     "destination_port": 443,
     "bidirectional": false,
-    "region": "me-abudhabi-1"
+    "region": "uk-london-1"
   }' | jq '{status, reachable, message, findings, next_actions, cost_impact, work_request_id}'
 ```
 
