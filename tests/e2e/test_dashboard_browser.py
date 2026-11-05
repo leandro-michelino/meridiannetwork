@@ -173,7 +173,7 @@ def dashboard_server(api_base: str) -> str:
 
 @pytest.fixture(scope="module")
 def built_dashboard() -> None:
-    subprocess.run(["npm", "--prefix", "frontend", "run", "build"], cwd=ROOT, check=True)
+    subprocess.run(["node", "frontend/scripts/build.mjs"], cwd=ROOT, check=True)
 
 
 @pytest.fixture(scope="module")

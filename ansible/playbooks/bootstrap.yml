@@ -119,6 +119,7 @@
         owner: "{{ meridian_runtime_user }}"
         group: "{{ meridian_runtime_user }}"
         mode: "0640"
+      notify: Restart Meridian API
 
     - name: Reset web artifact directory
       ansible.builtin.file:

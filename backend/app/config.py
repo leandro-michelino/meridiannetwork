@@ -1,9 +1,11 @@
 from __future__ import annotations
+
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -23,8 +25,8 @@ class Settings(BaseSettings):
     api_port: int = 8080
 
     home_region: str = "eu-frankfurt-1"
-    active_regions: list[str] = Field(default_factory=lambda: ["eu-frankfurt-1"])
-    compartment_ids: list[str] = Field(default_factory=list)
+    active_regions: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["eu-frankfurt-1"])
+    compartment_ids: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
     tenancy_ocid: str | None = None
     oci_profile: str = "DEFAULT"
@@ -60,10 +62,12 @@ class Settings(BaseSettings):
         if value is None or value == "":
             return []
         if isinstance(value, str):
+            if value.lstrip().startswith("["):
+                return json.loads(value)
             return [item.strip() for item in value.split(",") if item.strip()]
         if isinstance(value, list):
             return value
-        raise TypeError("value must be a comma-separated string or a list")
+        raise ValueError("value must be a comma-separated string or a list")
 
     @field_validator("active_regions")
     @classmethod

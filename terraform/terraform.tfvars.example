@@ -1,6 +1,6 @@
 tenancy_ocid     = "ocid1.tenancy.oc1..replace-me"
 compartment_ocid = "ocid1.compartment.oc1..replace-me"
-region           = "eu-frankfurt-1"
+region           = "uk-london-1"
 oci_profile      = "DEFAULT"
 
 # Optional: create a dedicated Meridian workload compartment instead of using compartment_ocid.

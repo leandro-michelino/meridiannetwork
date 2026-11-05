@@ -22,7 +22,10 @@ def _csv_response(rows: list[list[str]], filename: str) -> StreamingResponse:
     buf = io.StringIO()
     writer = csv.writer(buf)
     for row in rows:
-        writer.writerow(row)
+        writer.writerow([
+            "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")) else value
+            for value in row
+        ])
     buf.seek(0)
     return StreamingResponse(
         iter([buf.getvalue()]),
@@ -66,6 +69,8 @@ def export_inventory_csv(
     selected_compartments = split_csv(compartment_ids)
 
     vcns = service.list_vcns(regions=selected_regions, compartment_ids=selected_compartments)
+    if vcn_id:
+        vcns = [vcn for vcn in vcns if vcn.id == vcn_id]
     subnets = service.list_subnets(regions=selected_regions, compartment_ids=selected_compartments, vcn_id=vcn_id)
     gateways = service.list_gateways(regions=selected_regions, compartment_ids=selected_compartments, vcn_id=vcn_id)
 
@@ -96,6 +101,8 @@ def export_completeness_csv(
     service.reset_collection_issues()
 
     vcns = service.list_vcns(regions=selected_regions, compartment_ids=selected_compartments)
+    if vcn_id:
+        vcns = [vcn for vcn in vcns if vcn.id == vcn_id]
     subnets = service.list_subnets(regions=selected_regions, compartment_ids=selected_compartments, vcn_id=vcn_id)
     gateways = service.list_gateways(regions=selected_regions, compartment_ids=selected_compartments, vcn_id=vcn_id)
     route_tables = service.list_route_tables(regions=selected_regions, compartment_ids=selected_compartments, vcn_id=vcn_id)

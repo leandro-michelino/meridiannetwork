@@ -1,6 +1,12 @@
 # Meridian Network
 
-<img src="docs/assets/meridian-readme-hero.svg" alt="Meridian Network OCI observability dashboard preview" width="100%">
+<img src="docs/assets/meridian-architecture.png" alt="Meridian Network architecture in OCI London" width="100%">
+
+[Editable draw.io diagram](docs/assets/meridian-architecture.drawio)
+
+Deployment target: **UK South (London), `uk-london-1`**, existing compartment
+**Africa_Team/Leandro.Michelino** (OCID ending in `36vorq`).
+See the [review and validation report](docs/project-review.md) for checks and deployment prerequisites.
 
 Meridian is a self-hosted OCI Network Monitor for consolidated network observability across compartments and regions.
 

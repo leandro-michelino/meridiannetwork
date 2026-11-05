@@ -77,6 +77,10 @@ variable "public_subnet_cidr" {
 variable "admin_cidr_blocks" {
   description = "CIDR blocks allowed to reach SSH, HTTP, and HTTPS."
   type        = list(string)
+  validation {
+    condition     = length(var.admin_cidr_blocks) > 0 && alltrue([for cidr in var.admin_cidr_blocks : can(cidrnetmask(cidr)) && cidr != "0.0.0.0/0"])
+    error_message = "Provide at least one valid IPv4 office/VPN CIDR; unrestricted public administration is not allowed."
+  }
 }
 
 variable "ssh_public_key_path" {

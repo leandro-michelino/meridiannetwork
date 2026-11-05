@@ -12,8 +12,8 @@ meridian_runtime_user: meridian
 meridian_environment: dev
 
 # OCI scope — override in host_vars or via --extra-vars for each tenant
-meridian_home_region: me-abudhabi-1
-meridian_active_regions: me-abudhabi-1
+meridian_home_region: uk-london-1
+meridian_active_regions: uk-london-1
 meridian_compartment_ids: ""
 meridian_tenancy_ocid: ""
 
@@ -30,9 +30,8 @@ meridian_inventory_snapshot_ttl: 900
 # override here to use a custom path:
 # meridian_inventory_snapshot_dir: /opt/meridian/data/snapshots
 
-# Traffic telemetry opt-in. This environment allows selected-VCN telemetry, but
-# the API enforces a 60-minute maximum lease and sweeps expired Flow Logs.
-meridian_traffic_flow_logs_enablement_allowed: "true"
+# Traffic telemetry requires an explicit deployment override and matching IAM.
+meridian_traffic_flow_logs_enablement_allowed: "false"
 meridian_traffic_flow_logs_max_enablement_minutes: 60
 meridian_traffic_flow_logs_expiry_sweep_seconds: 30
 meridian_traffic_flow_logs_lease_path: /opt/meridian/data/traffic-telemetry-leases.json

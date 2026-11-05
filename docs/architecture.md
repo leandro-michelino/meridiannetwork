@@ -8,6 +8,12 @@ OCI Compute VM inside the tenant it monitors.
 
 ## Runtime Architecture
 
+![OCI London deployment architecture](assets/meridian-architecture.png)
+
+[Editable draw.io source](assets/meridian-architecture.drawio).
+Regenerate with `python3 scripts/build_architecture.py` using the installed
+`oci-architecture-diagrams` skill and Oracle toolkit. Set `OCI_DIAGRAM_SKILL` to override its location.
+
 ```text
 +-----------------------------------------------------------------------+
 | Browser                                                               |
@@ -111,8 +117,8 @@ After a clean deployment, both version endpoints should report `dirty: false`.
 ```text
 OCI Tenancy
 `-- Compartment: meridian_compartment_ocid
-    |-- VCN 10.0.0.0/24
-    |   |-- Public Subnet 10.0.0.0/28
+    |-- VCN 10.42.0.0/16
+    |   |-- Public Subnet 10.42.10.0/24
     |   |   `-- Security List
     |   |       `-- ingress from admin_cidr_blocks to 22, 80, 443
     |   |-- Internet Gateway
